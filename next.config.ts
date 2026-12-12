@@ -18,6 +18,14 @@ if (process.env.NODE_TLS_REJECT_UNAUTHORIZED === undefined) {
 
 const nextConfig: NextConfig = {
   images: {
+    // Keep Vercel's free-tier "Image Optimization – Cache Writes" low:
+    // cache optimized images for 31 days instead of the 4-hour default (fewer
+    // re-writes), and generate fewer size variants per image.
+    // Note: if a CMS image is replaced at the SAME URL, the old version can
+    // show for up to 31 days (WordPress normally gives new uploads new names).
+    minimumCacheTTL: 2678400, // 31 days
+    deviceSizes: [640, 828, 1200, 1920],
+    imageSizes: [96, 256, 384],
     remotePatterns: [
       {
         protocol: 'https',
