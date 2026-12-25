@@ -48,7 +48,7 @@ export function AboutPreview() {
           className="font-medium mb-5"
           style={{
             color: '#000000',
-            width: '127px',
+            whiteSpace: 'nowrap',
             height: '28px',
             fontSize: '17px',
             lineHeight: '24px'

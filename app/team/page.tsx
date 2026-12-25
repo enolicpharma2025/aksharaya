@@ -84,8 +84,8 @@ export default function TeamPage() {
                 </div>
 
                 {/* Back Content (Bio on Hover / Click) — scrollable so long bios never overflow the card */}
-                <div className={`team-bio absolute inset-0 flex items-center justify-center text-center transition-opacity duration-500 bg-white z-20 pointer-events-none overflow-y-auto ${clickedId === member.id ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`} style={{ padding: '32px 28px' }}>
-                  <p className="text-[12px] leading-snug md:text-[13px] md:leading-relaxed whitespace-pre-line" style={{ color: '#666666', margin: 0 }}>
+                <div className={`team-bio absolute inset-0 flex items-center-safe justify-center text-center transition-opacity duration-500 bg-white z-20 overflow-y-auto ${clickedId === member.id ? 'opacity-100' : 'opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto'}`} style={{ padding: '32px 28px' }}>
+                  <p className="text-[12px] leading-snug whitespace-pre-line" style={{ color: '#666666', margin: 0 }}>
                     {member.bio[lang]}
                   </p>
                 </div>
